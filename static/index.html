@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CricLogistics - T20 Match Chase Scoreboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css?v=2">
+</head>
+<body>
+    <header class="app-header">
+        <div class="logo-container">
+            <div class="live-indicator">LIVE</div>
+            <h1>CRIC<span>LOGISTICS</span></h1>
+        </div>
+        <div class="system-status">
+            <span id="delay-badge" class="badge badge-normal">PLAY ACTIVE</span>
+        </div>
+    </header>
+
+    <main class="dashboard-grid">
+        <!-- LEFT COLUMN: COMBINED PANEL -->
+        <div class="left-column">
+            <!-- SCOREBOARD & CRISIS PANEL -->
+            <section class="scoreboard-card card">
+                <h2 class="card-title">T20 MATCH CHASE & CRISIS PANEL</h2>
+                <div class="scoreboard-stats">
+                    <div class="stat-box">
+                        <div class="stat-value text-neon-green" id="stat-runs">0</div>
+                        <div class="stat-label">RUNS NEEDED (ITEMS)</div>
+                    </div>
+                    <div class="stat-divider">/</div>
+                    <div class="stat-box">
+                        <div class="stat-value text-neon-yellow" id="stat-overs">0.0</div>
+                        <div class="stat-label">OVERS LEFT (SLA HOURS)</div>
+                    </div>
+                </div>
+                
+                <div class="rrr-box">
+                    <div class="rrr-title">REQUIRED RUN RATE (RRR)</div>
+                    <div class="rrr-value" id="stat-rrr">0.00</div>
+                    <div class="rrr-subtitle">Items / Hour to meet SLA</div>
+                </div>
+
+                <div class="controls-section">
+                    <div class="controls-buttons">
+                        <button id="btn-rain-delay" class="btn btn-warning">🌧️ Rain Delay (Pause & Reset SLA)</button>
+                        <button id="btn-reset" class="btn btn-danger">🔄 Reset Stream & DB</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- RIGHT COLUMN: COMMENTATOR -->
+        <div class="right-column">
+            <!-- LIVE COMMENTATOR BLOCK -->
+            <section class="commentator-card card">
+                <div class="card-header-flex">
+                    <h2 class="card-title">AI CRICKET COMMENTATOR</h2>
+                    <div class="avatar-icon">🎙️</div>
+                </div>
+                <div class="commentary-bubble">
+                    <p id="commentary-text">Awaiting the first ball of the match... Standby for high-energy T20 insights!</p>
+                </div>
+            </section>
+
+            <!-- STRATEGIC TIMEOUT ALERT -->
+            <div class="timeout-alert hidden" id="timeout-alert">
+                <div class="alert-content">
+                    <span class="alert-icon">⏳</span>
+                    <div>
+                        <strong>STRATEGIC TIMEOUT</strong>
+                        <p>The team must plan accordingly based on the RRR to meet the deadline.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SUPER OVER MODE BLOCK -->
+        <section class="super-over-card card">
+            <h2 class="card-title">SUPER OVER MODE (TOP 6 CRITICAL ORDERS)</h2>
+            <div class="super-over-table-wrapper">
+                <table class="super-over-table">
+                    <thead>
+                        <tr>
+                            <th>ORDER ID</th>
+                            <th>REGION</th>
+                            <th>RUNS (ITEMS)</th>
+                            <th>OVERS (SLA)</th>
+                            <th>PRIORITY</th>
+                            <th>STATUS</th>
+                        </tr>
+                    </thead>
+                    <tbody id="super-over-body">
+                        <tr>
+                            <td colspan="6" class="text-center text-muted">No high-priority shipments in the queue.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- REAL-TIME SHIFT TICKER -->
+        <section class="ticker-card card">
+            <h2 class="card-title">LIVE EVENT TICKER</h2>
+            <div class="ticker-list-wrapper">
+                <div class="ticker-list" id="ticker-list">
+                    <!-- Events will append here -->
+                    <div class="ticker-placeholder">Awaiting events stream...</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <p>CricLogistics &copy; 2026. Powered by FastAPI, SQLite, and Google Gemini AI.</p>
+    </footer>
+
+    <script src="app.js?v=2"></script>
+</body>
+</html>
